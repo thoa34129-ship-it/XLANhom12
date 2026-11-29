@@ -4,13 +4,11 @@
 
 ## Chạy trên Windows
 
-Mở PowerShell trong thư mục chứa `app.py`. Dùng Python 3.12 để tạo môi trường mới.
+Clone repo hoặc tải **Code → Download ZIP**, giải nén rồi mở PowerShell trong thư mục chứa `app.py`. Dùng Python 3.12 để tạo môi trường mới. Trọng số `models/yolov8m.pt` đã có trong repo.
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-New-Item -ItemType Directory -Path models -Force | Out-Null
-curl.exe -fL 'https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8m.pt' -o 'models/yolov8m.pt'
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
@@ -21,6 +19,7 @@ Nhánh độ sâu cần thư viện MoGe và trọng số [moge-2-vitb-normal](h
 ## Dữ liệu và trọng số
 
 - Dataset tham chiếu: [COCO 2017 Detection](https://docs.ultralytics.com/datasets/detect/coco).
-- Mô hình: [YOLOv8m do Ultralytics phát hành](https://github.com/ultralytics/assets/releases/tag/v8.4.0). Tệp `yolov8m.pt` trong lệnh trên có SHA-256 `5d4a90cdc7a21786cc59cd19778e9eafff836df9e2da32524737c7ee6efe4fe5`, trùng trọng số của dự án.
+- Mô hình: [YOLOv8m do Ultralytics phát hành](https://github.com/ultralytics/assets/releases/tag/v8.4.0). Repo chứa bản trọng số nguyên gốc tại `models/yolov8m.pt`, với SHA-256 `5d4a90cdc7a21786cc59cd19778e9eafff836df9e2da32524737c7ee6efe4fe5`.
+- Mã nguồn và giấy phép của mô hình: [Ultralytics](https://github.com/ultralytics/ultralytics) và [AGPL-3.0 của Ultralytics](models/LICENSE-Ultralytics.txt).
 
 Nhóm dùng trọng số đã huấn luyện trên COCO để suy luận. Quá trình chạy ứng dụng chỉ cần trọng số và ảnh hoặc khung camera cần nhận diện.
