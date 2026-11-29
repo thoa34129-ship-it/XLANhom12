@@ -1,0 +1,6 @@
+streamlit>=1.35,<2
+ultralytics==8.4.218
+opencv-python
+numpy
+Pillow
+torch
